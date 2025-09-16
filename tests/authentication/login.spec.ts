@@ -2,10 +2,10 @@ import { test } from "@playwright/test";
 
 test.describe("AUTH", () => {
     test("Login pass", {
-        tag: ["@LOGIN_01", "auth"]
-    }, async () => {
+        tag: ["@LOGIN_01", "@auth"]
+    }, async ({ page }) => {
         await test.step("Navigate to Login Page", async () => {
-
+            await page.goto("https://pw-practice-dev.playwrightvn.com/wp-admin");
         });
 
         await test.step("Fill username and password", async () => {
@@ -18,7 +18,7 @@ test.describe("AUTH", () => {
     });
 
     test("Login fail", {
-        tag: ["@LOGIN_02", "auth"]
+        tag: ["@LOGIN_02", "@auth"]
     }, async () => {
         await test.step("Navigate to Login Page", async () => {
 
